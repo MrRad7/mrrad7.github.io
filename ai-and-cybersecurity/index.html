@@ -1,1 +1,808 @@
-Welcome to AI and Cybersecurity for the Skilled Trades
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity, AI & Skilled Trades</title>
+  <style>
+    :root {
+      --bg-primary: #0b0f17;
+      --bg-secondary: #121826;
+      --bg-card: #182032;
+      --bg-card-hover: #1f2940;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyber: #00f0ff;
+      --accent-ai: #a855f7;
+      --accent-trades: #f59e0b;
+      --border-color: #27334a;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Blueprint & Circuit Grid Background */
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(39, 51, 74, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 51, 74, 0.25) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+	  width: 100%;
+      z-index: 100;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      width: 100%;
+	  align-items: center;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+	  width: 30%;
+	  height: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /*width: 34px;*/
+      /*height: 34px;*/
+	  width: 100%;
+	  height: auto;
+      border-radius: 8px;
+      /*background: linear-gradient(135deg, var(--accent-cyber), var(--accent-trades));*/
+      color: #0b0f17;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+	
+	.logo-words {
+	  display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 500px;
+      /*height: 34px;*/
+	  /*width: 100%;
+	  height: auto;
+      border-radius: 8px;
+      /*background: linear-gradient(135deg, var(--accent-cyber), var(--accent-trades));*/
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 1rem;
+	
+	}
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--accent-cyber);
+      color: var(--accent-cyber);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-cyber);
+      color: #0b0f17;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .dot-cyber { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyber); }
+    .dot-ai { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-ai); }
+    .dot-trades { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-trades); }
+
+    .hero h1 {
+      max-width: 900px;
+      margin: 0 auto 1.5rem;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent-cyber), var(--accent-ai), var(--accent-trades));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      background: var(--accent-trades);
+      color: #0b0f17;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-secondary {
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyber);
+    }
+
+    /* Section Containers */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyber);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 650px;
+      font-size: 1.05rem;
+    }
+
+    /* Three Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: transform 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+    }
+
+    .pillar-card.cyber { border-top: 3px solid var(--accent-cyber); }
+    .pillar-card.ai { border-top: 3px solid var(--accent-ai); }
+    .pillar-card.trades { border-top: 3px solid var(--accent-trades); }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cyber .pillar-icon { background: rgba(0, 240, 255, 0.12); color: var(--accent-cyber); }
+    .ai .pillar-icon { background: rgba(168, 85, 247, 0.12); color: var(--accent-ai); }
+    .trades .pillar-icon { background: rgba(245, 158, 11, 0.12); color: var(--accent-trades); }
+
+    .pillar-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar-list {
+      list-style: none;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .pillar-list li {
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pillar-list li::before {
+      content: "▸";
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Convergence Matrix */
+    .matrix-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    .tab-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .scenario-display {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .scenario-display {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    .scenario-details h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .scenario-details p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .role-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .role-item {
+      background: var(--bg-card);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--border-color);
+      font-size: 0.92rem;
+    }
+
+    .role-item.r-trades { border-left-color: var(--accent-trades); }
+    .role-item.r-ai { border-left-color: var(--accent-ai); }
+    .role-item.r-cyber { border-left-color: var(--accent-cyber); }
+
+    .role-item strong {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .r-trades strong { color: var(--accent-trades); }
+    .r-ai strong { color: var(--accent-ai); }
+    .r-cyber strong { color: var(--accent-cyber); }
+
+    /* Terminal Telemetry Panel */
+    .terminal-window {
+      background: #070a10;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .terminal-header {
+      background: #131a29;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .terminal-body {
+      padding: 1.25rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .t-ok { color: #10b981; }
+    .t-warn { color: var(--accent-trades); }
+    .t-cyber { color: var(--accent-cyber); }
+    .t-ai { color: var(--accent-ai); }
+
+    /* Career Pathways Table/Cards */
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .career-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .career-card .tag-row {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .career-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .career-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    footer .footer-brand {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <header>
+    <div class="nav-container">
+	  
+      <a href="#" class="logo">
+        <!--<span class="logo-badge">HCC</span> -->
+		<span class="logo-badge"><img src="howard-community-college-logo.svg" alt="HCC logo"></span>
+	  
+	  
+        <span class="logo-words">AI and Cybersecurity for the Skilled Trades</span>
+      </a>
+	  <!---
+      <nav>
+        <ul>
+          <li><a href="#pillars">Three Pillars</a></li>
+          <li><a href="#convergence">Live Convergence</a></li>
+          <li><a href="#careers">Hybrid Careers</a></li>
+        </ul>
+      </nav>
+      <a href="#convergence" class="nav-cta">SYS_STATUS: ONLINE</a>
+	  --->
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-pill">
+        <span class="dot-trades"></span> Skilled Trades
+        <span>+</span>
+        <span class="dot-ai"></span> Applied AI
+        <span>+</span>
+        <span class="dot-cyber"></span> OT Cybersecurity
+      </div>
+      <h1>Where <span class="gradient-text">Tools and Technology</span> Build the Physical World.</h1>
+      <p>
+        Modern critical infrastructure doesn't run on code alone—or steel alone. Explore how master electricians, HVAC technicians, and industrial mechanics collaborate with AI diagnostics and cyber defense to keep grids, factories, and data centers alive.
+      </p>
+      <div class="hero-actions">
+        <a href="#convergence" class="btn-primary">Explore Field Scenarios</a>
+        <a href="#pillars" class="btn-secondary">View the Architecture</a>
+      </div>
+    </div>
+
+    <!-- Three Pillars -->
+    <section id="pillars">
+      <div class="section-header">
+        <span class="section-tag">// 01. FOUNDATION</span>
+        <h2>The Three Pillars of Resilient Infrastructure</h2>
+        <p>Every smart building, microgrid, and automated plant relies on tight coordination between physical craft, machine intelligence, and hardened security.</p>
+      </div>
+
+      <div class="pillars-grid">
+	  
+	  
+	  
+        <article class="pillar-card trades">
+          <div class="pillar-icon">01</div>
+          <h3>Skilled Trades & Physical Systems</h3>
+          <p>High-voltage switchgear, industrial chillers, PLCs, and fiber backbones. Nothing operates in the cloud without precision installation and physical troubleshooting on the ground.</p>
+          <ul class="pillar-list">
+            <li>Industrial Electricians & Linemen</li>
+            <li>HVAC-R & Building Automation Techs</li>
+            <li>Millwrights & Precision Welders</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card ai">
+          <div class="pillar-icon">02</div>
+          <h3>Applied AI & Predictive Telemetry</h3>
+          <p>Edge machine learning models ingest vibration, thermal, and amperage data in real time—flagging bearing wear or compressor drift weeks before catastrophic failure.</p>
+          <ul class="pillar-list">
+            <li>Predictive Maintenance Models</li>
+            <li>Computer Vision Weld & Grid Inspection</li>
+            <li>Autonomous Load & Cooling Optimization</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card cyber">
+          <div class="pillar-icon">03</div>
+          <h3>OT & Critical Infrastructure Security</h3>
+          <p>Connecting chillers, substations, and CNC machines to AI platforms expands the attack surface. Operational Technology (OT) security isolates control loops from external threats.</p>
+          <ul class="pillar-list">
+            <li>ICS / SCADA Network Segmentation</li>
+            <li>Hardware Root-of-Trust & Firmware Audits</li>
+            <li>AI Anomaly & Spoofing Detection</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Convergence Section -->
+	<!--
+    <section id="convergence">
+      <div class="section-header">
+        <span class="section-tag">// 02. INTERACTIVE SYSTEM VIEW</span>
+        <h2>How They Work Together in the Field</h2>
+        <p>Select an operational environment below to see how tradespeople, AI engines, and cyber defenders solve real-world challenges together.</p>
+      </div>
+
+      <div class="matrix-box">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-scenario="datacenter">Hyperscale Data Center</button>
+          <button class="tab-btn" data-scenario="smartgrid">Substation & Microgrid</button>
+          <button class="tab-btn" data-scenario="manufacturing">Automated CNC Plant</button>
+        </div>
+
+        <div class="scenario-display" id="scenario-content">
+		
+          <!-- Populated via JS -->
+		  <!--
+        </div>
+		
+      </div>
+    </section>
+	-->
+	
+    <!-- Hybrid Careers -->
+	<!--
+    <section id="careers">
+      <div class="section-header">
+        <span class="section-tag">// 03. NEXT-GEN WORKFORCE</span>
+        <h2>Emerging Hybrid Roles</h2>
+        <p>The highest-demand specialists of the decade bridge physical trade mastery with digital fluency.</p>
+      </div>
+
+      <div class="career-grid">
+        <div class="career-card">
+          <div class="tag-row">
+            <span class="mini-tag">TRADES</span>
+            <span class="mini-tag">CYBER</span>
+          </div>
+          <h4>OT Controls & SCADA Technician</h4>
+          <p>Wires, programs, and hardens Programmable Logic Controllers (PLCs) with encrypted protocols and air-gapped fail-safes.</p>
+        </div>
+
+        <div class="career-card">
+          <div class="tag-row">
+            <span class="mini-tag">TRADES</span>
+            <span class="mini-tag">AI</span>
+          </div>
+          <h4>AI-Assisted Reliability Specialist</h4>
+          <p>Combines mechanical millwright expertise with ultrasonic/thermal AI sensors to diagnose rotating machinery before downtime hits.</p>
+        </div>
+
+        <div class="career-card">
+          <div class="tag-row">
+            <span class="mini-tag">AI</span>
+            <span class="mini-tag">CYBER</span>
+          </div>
+          <h4>Industrial Telemetry Defender</h4>
+          <p>Trains behavioral AI models to distinguish genuine electrical load spikes from spoofed sensor injection attacks.</p>
+        </div>
+
+        <div class="career-card">
+          <div class="tag-row">
+            <span class="mini-tag">TRADES</span>
+            <span class="mini-tag">AI</span>
+            <span class="mini-tag">CYBER</span>
+          </div>
+          <h4>Smart Grid Commissioning Lead</h4>
+          <p>Brings battery energy storage systems (BESS) online—verifying physical torque, AI dispatch algorithms, and NERC CIP compliance.</p>
+        </div>
+      </div>
+    </section>
+	-->
+  </main>
+
+  <footer>
+    <div class="footer-brand">AI for the Skilled Trades at HCC</div>
+    <p>Built at the intersection of Skilled Trades, Artificial Intelligence, and Cybersecurity.</p>
+  </footer>
+
+  <script>
+    const scenarios = {
+      datacenter: {
+        title: "Liquid-Cooled AI Data Center",
+        desc: "High-density GPU racks generate extreme thermal loads. Keeping uptime at 99.999% requires physical plumbing precision, AI cooling control, and locked-down Building Management Systems (BMS).",
+        trades: "Pipefitters and HVAC-R technicians braze manifold loops, calibrate differential pressure valves, and service backup diesel-electric switchgear.",
+        ai: "Reinforcement learning models dynamically adjust chilled-water flow rates across server aisles, cutting cooling power usage by 28%.",
+        cyber: "Zero-trust microsegmentation isolates the BMS network so an attacker cannot manipulate chiller setpoints to overheat hardware.",
+        logs: [
+          "[08:14:02] <span class='t-ok'>[TRADES-HVAC]</span> Loop B manifold pressure verified: 42.4 PSI.",
+          "[08:14:05] <span class='t-ai'>[AI-THERMAL]</span> Rack Row 14 load surge predicted (+18 kW). Adjusting valve V-109.",
+          "[08:14:07] <span class='t-cyber'>[OT-SHIELD]</span> Blocked unauthorized Modbus write attempt on Chiller-03.",
+          "[08:14:09] <span class='t-ok'>[SYS-STATUS]</span> PUE steady at 1.12. Physical & digital perimeters nominal."
+        ]
+      },
+      smartgrid: {
+        title: "Utility Substation & Microgrid",
+        desc: "Distributed solar, battery banks, and EV fast-chargers create bidirectional power flows that must be balanced in milliseconds without exposing grid relays to remote intrusion.",
+        trades: "High-voltage linemen and relay technicians install smart reclosers, test transformer oil, and wire fiber-optic protection relays.",
+        ai: "Forecasting models predict cloud-cover drops and peak neighborhood demand, dispatching battery inverters seamlessly.",
+        cyber: "Cryptographic device attestation ensures every inverter and smart meter firmware image is signed and tamper-free.",
+        logs: [
+          "[14:22:10] <span class='t-ai'>[AI-GRID]</span> Solar drop detected on Feeder 4. Pre-charging BESS Bank A.",
+          "[14:22:11] <span class='t-cyber'>[OT-SHIELD]</span> Verified TLS 1.3 mutual auth for 1,420 edge inverters.",
+          "[14:22:14] <span class='t-warn'>[TRADES-FIELD]</span> Crew #7 dispatched: IR scan flagged hotspot on Transformer T2 bushing.",
+          "[14:22:18] <span class='t-ok'>[SYS-STATUS]</span> Grid frequency locked at 60.00 Hz."
+        ]
+      },
+      manufacturing: {
+        title: "Autonomous Precision Fabrication Plant",
+        desc: "Robotic welding cells and 5-axis CNC mills produce aerospace components around the clock under tight tolerances and strict intellectual property protection.",
+        trades: "Industrial electricians, welders, and toolmakers calibrate robot end-effectors, replace spindle bearings, and maintain pneumatic lines.",
+        ai: "Machine vision cameras inspect weld beads in real time while acoustic AI detects micro-chatter on carbide cutting tools.",
+        cyber: "Encrypted G-code delivery and unidirectional security gateways protect proprietary CAD designs and prevent toolpath tampering.",
+        logs: [
+          "[19:05:41] <span class='t-ai'>[AI-VISION]</span> Cell 04 weld seam porosity check: PASS (99.8% confidence).",
+          "[19:05:44] <span class='t-warn'>[AI-PREDICT]</span> CNC-02 spindle harmonic drift detected. Tool change queued.",
+          "[19:05:46] <span class='t-cyber'>[OT-SHIELD]</span> G-code SHA-256 hash verified before PLC execution.",
+          "[19:05:50] <span class='t-ok'>[TRADES-MAINT]</span> Millwright replaced collet & verified runout < 0.002mm."
+        ]
+      }
+    };
+
+    const container = document.getElementById('scenario-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+
+    function renderScenario(key) {
+      const data = scenarios[key];
+      container.innerHTML = `
+        <div class="scenario-details">
+          <h3>${data.title}</h3>
+          <p>${data.desc}</p>
+          <div class="role-badges">
+            <div class="role-item r-trades">
+              <strong>Skilled Trades</strong>
+              ${data.trades}
+            </div>
+            <div class="role-item r-ai">
+              <strong>Applied AI</strong>
+              ${data.ai}
+            </div>
+            <div class="role-item r-cyber">
+              <strong>Cybersecurity</strong>
+              ${data.cyber}
+            </div>
+          </div>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span style="color: #64748b; font-size: 0.75rem;">telemetry_bus.log</span>
+          </div>
+          <div class="terminal-body">
+            ${data.logs.map(line => `<div style="margin-bottom: 0.5rem;">${line}</div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderScenario(btn.dataset.scenario);
+      });
+    });
+
+    renderScenario('datacenter');
+  </script>
+</body>
+</html>
+
