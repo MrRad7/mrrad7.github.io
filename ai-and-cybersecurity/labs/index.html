@@ -233,6 +233,12 @@
       border-color: var(--accent-cyber);
     }
 
+	.no-bullets {
+	  list-style-type: none;
+	  padding: 0; /* Optional: removes default left indentation */
+	  margin: 0;  /* Optional: removes default top/bottom spacing */
+	}
+	  
     /* Section Containers */
     section {
       max-width: 1200px;
@@ -572,7 +578,7 @@
         Lab exercises for AI and Cybersecurity
       </p>
 
-	<ul>
+	<ul class="no-bullets">
 		<li><a href="Caesar-Cipher-Lab.pdf" target="_blank">Caesar Cipher Lab (PDF)</a></li>
   		<li><a href="Hashing-Lab.pdf" target="_blank">Hashing Lab (PDF)</a></li>
 		<li><a href="RSA-Lab.pdf" target="_blank">RSA Lab (PDF)</a></li>
